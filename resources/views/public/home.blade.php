@@ -155,8 +155,39 @@
     </div>
 </section>
 
-<!-- C. OUR ACTIVITIES -->
+<!-- C. OUR GALLERY -->
 <section class="py-16 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+            <div>
+                <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Moments & Events</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Our Photo Gallery</h2>
+            </div>
+            <a href="{{ route('gallery') }}" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow transition">View All Gallery &rarr;</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            @forelse($galleries as $item)
+                <div class="group relative rounded-2xl overflow-hidden bg-slate-100 aspect-square shadow-sm hover:shadow-lg transition">
+                    @if($item->file_path)
+                        <img src="{{ asset('storage/' . $item->file_path) }}" alt="{{ $item->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    @endif
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3.5 text-white opacity-0 group-hover:opacity-100 transition">
+                        <p class="text-xs font-semibold truncate">{{ $item->title }}</p>
+                        <p class="text-[10px] text-orange-300">{{ $item->category }}</p>
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 border border-dashed border-slate-300">
+                    Photos uploaded from the Admin Panel will appear here.
+                </div>
+            @endforelse
+        </div>
+    </div>
+</section>
+
+<!-- D. OUR ACTIVITIES -->
+<section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
             <div>
@@ -196,39 +227,8 @@
                     </div>
                 </div>
             @empty
-                <div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 border border-dashed border-slate-300">
-                    Activities added from the Admin Panel will appear here.
-                </div>
-            @endforelse
-        </div>
-    </div>
-</section>
-
-<!-- D. OUR GALLERY -->
-<section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
-            <div>
-                <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Moments & Events</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Our Photo Gallery</h2>
-            </div>
-            <a href="{{ route('gallery') }}" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow transition">View All Gallery &rarr;</a>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            @forelse($galleries as $item)
-                <div class="group relative rounded-2xl overflow-hidden bg-slate-100 aspect-square shadow-sm hover:shadow-lg transition">
-                    @if($item->file_path)
-                        <img src="{{ asset('storage/' . $item->file_path) }}" alt="{{ $item->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    @endif
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3.5 text-white opacity-0 group-hover:opacity-100 transition">
-                        <p class="text-xs font-semibold truncate">{{ $item->title }}</p>
-                        <p class="text-[10px] text-orange-300">{{ $item->category }}</p>
-                    </div>
-                </div>
-            @empty
                 <div class="col-span-full bg-slate-50 rounded-2xl p-10 text-center text-slate-500 border border-dashed border-slate-300">
-                    Photos uploaded from the Admin Panel will appear here.
+                    Activities added from the Admin Panel will appear here.
                 </div>
             @endforelse
         </div>
