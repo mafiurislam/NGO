@@ -29,21 +29,6 @@
 </head>
 <body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- Top Info Bar -->
-    <div class="bg-gradient-to-r from-green-800 via-blue-800 to-green-800 text-white text-xs py-2 px-4 hidden sm:block">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-4">
-                <span>Reg. No: <strong>{{ $settings->registration_number ?? '3/22/18043' }}</strong></span>
-                <span>|</span>
-                <span>{{ $settings->address ?? 'Birbhum, West Bengal, India' }}</span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:{{ $settings->phone ?? '8296067322' }}" class="hover:text-orange-300 transition">📞 {{ $settings->phone ?? '8296067322' }}</a>
-                <a href="mailto:{{ $settings->email ?? 'contact@pbakosks.org' }}" class="hover:text-orange-300 transition">✉️ {{ $settings->email ?? 'contact@pbakosks.org' }}</a>
-            </div>
-        </div>
-    </div>
-
     <!-- Sticky Navigation Header -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
