@@ -80,6 +80,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/documents', [AdminDashboardController::class, 'documents'])->name('documents');
         Route::post('/documents', [AdminDashboardController::class, 'storeDocument'])->name('documents.store');
+        Route::post('/documents/{document}', [AdminDashboardController::class, 'updateDocument'])->name('documents.update');
         Route::delete('/documents/{document}', [AdminDashboardController::class, 'deleteDocument'])->name('documents.delete');
 
         Route::get('/members', [AdminDashboardController::class, 'members'])->name('members');

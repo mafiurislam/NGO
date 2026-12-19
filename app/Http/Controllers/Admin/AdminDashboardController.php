@@ -388,26 +388,63 @@ class AdminDashboardController extends Controller
     public function storeDocument(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:255',
-            'file' => 'required|mimes:pdf|max:10240',
+            'files' => 'required_without:file|array|min:1',
+            'files.*' => 'file|mimes:pdf,doc,docx,jpg,jpeg,png,webp|max:10240',
+            'file' => 'required_without:files|file|mimes:pdf,doc,docx,jpg,jpeg,png,webp|max:10240',
         ]);
 
-        $path = $request->file('file')->store('documents', 'public');
-        Document::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'category' => $request->input('category', 'Official Document'),
-            'file_path' => $path,
-            'publication_date' => $request->input('publication_date', now()->toDateString()),
-            'is_published' => true,
+        $uploadedFiles = $request->hasFile('files')
+            ? $request->file('files')
+            : [$request->file('file')];
+
+        foreach ($uploadedFiles as $file) {
+            $path = $file->store('documents', 'public');
+            $rawName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $autoTitle = Str::headline($rawName) ?: 'Official Document';
+
+            Document::create([
+                'title' => $request->input('title') ?: $autoTitle,
+                'description' => $request->input('description'),
+                'category' => $request->input('category') ?: 'Official Document',
+                'file_path' => $path,
+                'publication_date' => $request->input('publication_date') ?: now()->toDateString(),
+                'is_published' => true,
+            ]);
+        }
+
+        return back()->with('success', 'Document(s) uploaded successfully.');
+    }
+
+    public function updateDocument(Request $request, Document $document)
+    {
+        $request->validate([
+            'title' => 'nullable|string|max:255',
+            'file' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png,webp|max:10240',
         ]);
 
-        return back()->with('success', 'Document uploaded.');
+        $data = [];
+        if ($request->filled('title')) {
+            $data['title'] = $request->title;
+        }
+        if ($request->hasFile('file')) {
+            if ($document->file_path) {
+                Storage::disk('public')->delete($document->file_path);
+            }
+            $data['file_path'] = $request->file('file')->store('documents', 'public');
+        }
+
+        if (!empty($data)) {
+            $document->update($data);
+        }
+
+        return back()->with('success', 'Document updated successfully.');
     }
 
     public function deleteDocument(Document $document)
     {
-        Storage::disk('public')->delete($document->file_path);
+        if ($document->file_path) {
+            Storage::disk('public')->delete($document->file_path);
+        }
         $document->delete();
         return back()->with('success', 'Document deleted.');
     }

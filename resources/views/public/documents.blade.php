@@ -26,7 +26,7 @@
                     <p class="text-xs text-slate-400 mt-1">Published: {{ $doc->publication_date ? $doc->publication_date->format('d M Y') : '' }}</p>
                 </div>
                 <a href="{{ asset('storage/' . $doc->file_path) }}" target="_blank" download class="shrink-0 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
-                    Download PDF
+                    Download Document
                 </a>
             </div>
         @empty
