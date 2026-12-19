@@ -36,8 +36,11 @@ class AdminDashboardController extends Controller
 
         $recentMembers = Member::latest()->take(5)->get();
         $recentMessages = ContactMessage::latest()->take(5)->get();
+        $recentGallery = Gallery::whereNotNull('file_path')->latest()->take(12)->get();
+        $recentActivities = Activity::latest()->take(6)->get();
+        $banners = Banner::orderBy('sort_order')->get();
 
-        return view('admin.dashboard', compact('stats', 'recentMembers', 'recentMessages'));
+        return view('admin.dashboard', compact('stats', 'recentMembers', 'recentMessages', 'recentGallery', 'recentActivities', 'banners'));
     }
 
     // A. Website Settings
@@ -79,6 +82,25 @@ class AdminDashboardController extends Controller
         return back()->with('success', 'Website settings updated successfully.');
     }
 
+    public function deleteSettingImage(string $type)
+    {
+        $settings = WebsiteSetting::firstOrCreate([]);
+
+        if ($type === 'logo' && $settings->logo_path) {
+            Storage::disk('public')->delete($settings->logo_path);
+            $settings->update(['logo_path' => null]);
+            return back()->with('success', 'Organization logo removed.');
+        }
+
+        if ($type === 'qr' && $settings->donation_qr_image) {
+            Storage::disk('public')->delete($settings->donation_qr_image);
+            $settings->update(['donation_qr_image' => null]);
+            return back()->with('success', 'Donation QR image removed.');
+        }
+
+        return back()->with('error', 'No image found to remove.');
+    }
+
     // B. Hero Banners
     public function banners()
     {
@@ -106,6 +128,30 @@ class AdminDashboardController extends Controller
         ]);
 
         return back()->with('success', 'Banner slide added.');
+    }
+
+    public function updateBanner(Request $request, Banner $banner)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'image' => 'nullable|image|max:4096',
+        ]);
+
+        $data = [
+            'title' => $request->title,
+            'subtitle' => $request->subtitle,
+            'sort_order' => $request->input('sort_order', $banner->sort_order ?? 0),
+        ];
+
+        if ($request->hasFile('image')) {
+            if ($banner->image_path && !str_starts_with($banner->image_path, 'http')) {
+                Storage::disk('public')->delete($banner->image_path);
+            }
+            $data['image_path'] = $request->file('image')->store('banners', 'public');
+        }
+
+        $banner->update($data);
+        return back()->with('success', 'Banner slide updated successfully.');
     }
 
     public function deleteBanner(Banner $banner)
@@ -190,10 +236,40 @@ class AdminDashboardController extends Controller
         return back()->with('success', 'Activity created.');
     }
 
+    public function updateActivity(Request $request, Activity $activity)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'featured_image' => 'nullable|image|max:4096',
+            'related_document' => 'nullable|mimes:pdf|max:10240',
+        ]);
+
+        $data = $request->only(['title', 'short_description', 'description', 'activity_date', 'location']);
+
+        if ($request->hasFile('featured_image')) {
+            if ($activity->featured_image) {
+                Storage::disk('public')->delete($activity->featured_image);
+            }
+            $data['featured_image'] = $request->file('featured_image')->store('activities', 'public');
+        }
+        if ($request->hasFile('related_document')) {
+            if ($activity->related_document) {
+                Storage::disk('public')->delete($activity->related_document);
+            }
+            $data['related_document'] = $request->file('related_document')->store('documents', 'public');
+        }
+
+        $activity->update($data);
+        return back()->with('success', 'Activity updated successfully.');
+    }
+
     public function deleteActivity(Activity $activity)
     {
         if ($activity->featured_image) {
             Storage::disk('public')->delete($activity->featured_image);
+        }
+        if ($activity->related_document) {
+            Storage::disk('public')->delete($activity->related_document);
         }
         $activity->delete();
         return back()->with('success', 'Activity deleted.');
@@ -202,33 +278,62 @@ class AdminDashboardController extends Controller
     // E. Photo Gallery Only
     public function gallery()
     {
-        $items = Gallery::where('media_type', 'photo')->latest()->paginate(20);
+        $items = Gallery::whereNotNull('file_path')->latest()->paginate(24);
         return view('admin.gallery', compact('items'));
     }
 
     public function storeGallery(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:255',
-            'category' => 'required|string',
-            'caption' => 'nullable|string|max:500',
             'files' => 'required|array|min:1',
             'files.*' => 'required|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
         ]);
 
         foreach ($request->file('files') as $file) {
             $path = $file->store('gallery', 'public');
+            $rawName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            $autoTitle = Str::headline($rawName) ?: 'Gallery Photo';
+
             Gallery::create([
-                'title' => $request->title,
-                'category' => $request->category,
+                'title' => $request->input('title') ?: $autoTitle,
+                'category' => $request->input('category') ?: 'Organization Events',
                 'media_type' => 'photo',
                 'file_path' => $path,
-                'caption' => $request->caption,
+                'caption' => $request->input('caption'),
                 'is_published' => true,
             ]);
         }
 
         return back()->with('success', 'Photo(s) uploaded to Photo Gallery successfully.');
+    }
+
+    public function updateGallery(Request $request, Gallery $gallery)
+    {
+        $request->validate([
+            'file' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
+            'title' => 'nullable|string|max:255',
+        ]);
+
+        $data = [];
+        if ($request->filled('title')) {
+            $data['title'] = $request->title;
+        }
+
+        if ($request->hasFile('file')) {
+            if ($gallery->file_path) {
+                Storage::disk('public')->delete($gallery->file_path);
+            }
+            $data['file_path'] = $request->file('file')->store('gallery', 'public');
+            if (empty($data['title']) && empty($gallery->title)) {
+                $data['title'] = Str::headline(pathinfo($request->file('file')->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'Gallery Photo';
+            }
+        }
+
+        if (!empty($data)) {
+            $gallery->update($data);
+        }
+
+        return back()->with('success', 'Gallery photo updated successfully.');
     }
 
     public function deleteGallery(Gallery $gallery)

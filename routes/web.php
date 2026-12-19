@@ -54,9 +54,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/settings', [AdminDashboardController::class, 'settings'])->name('settings');
         Route::post('/settings', [AdminDashboardController::class, 'updateSettings'])->name('settings.update');
+        Route::delete('/settings/image/{type}', [AdminDashboardController::class, 'deleteSettingImage'])->name('settings.delete-image');
 
         Route::get('/banners', [AdminDashboardController::class, 'banners'])->name('banners');
         Route::post('/banners', [AdminDashboardController::class, 'storeBanner'])->name('banners.store');
+        Route::post('/banners/{banner}', [AdminDashboardController::class, 'updateBanner'])->name('banners.update');
         Route::delete('/banners/{banner}', [AdminDashboardController::class, 'deleteBanner'])->name('banners.delete');
 
         Route::get('/pages/{slug?}', [AdminDashboardController::class, 'pages'])->name('pages');
@@ -64,10 +66,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/activities', [AdminDashboardController::class, 'activities'])->name('activities');
         Route::post('/activities', [AdminDashboardController::class, 'storeActivity'])->name('activities.store');
+        Route::post('/activities/{activity}', [AdminDashboardController::class, 'updateActivity'])->name('activities.update');
         Route::delete('/activities/{activity}', [AdminDashboardController::class, 'deleteActivity'])->name('activities.delete');
 
         Route::get('/gallery', [AdminDashboardController::class, 'gallery'])->name('gallery');
         Route::post('/gallery', [AdminDashboardController::class, 'storeGallery'])->name('gallery.store');
+        Route::post('/gallery/{gallery}', [AdminDashboardController::class, 'updateGallery'])->name('gallery.update');
         Route::delete('/gallery/{gallery}', [AdminDashboardController::class, 'deleteGallery'])->name('gallery.delete');
 
         Route::get('/news-notices', [AdminDashboardController::class, 'newsNotices'])->name('news-notices');
@@ -96,4 +100,4 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 // Fallback storage file serving for shared hosting (e.g. Hostinger) if storage symlink is unavailable
-Route::get('/storage/{path}', StorageFileController::class)->where('path', '.*');
+Route::get('/storage/{path}', StorageFileController::class)->name('storage.file')->where('path', '.*');

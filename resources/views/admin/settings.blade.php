@@ -18,6 +18,12 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Logo</label>
+                @if(!empty($settings->logo_path))
+                    <div class="flex items-center gap-3 mb-2 p-2 bg-slate-50 rounded-lg border">
+                        <img src="{{ asset('storage/' . $settings->logo_path) }}" alt="Current Logo" class="h-12 w-12 object-contain rounded bg-white p-1 border">
+                        <span class="text-[11px] text-green-700 font-semibold">Current Logo</span>
+                    </div>
+                @endif
                 <input type="file" name="logo" accept="image/*" class="w-full text-xs border rounded-lg p-1.5">
             </div>
             <div>
@@ -60,6 +66,12 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Donation QR Code Image</label>
+                @if(!empty($settings->donation_qr_image))
+                    <div class="flex items-center gap-3 mb-2 p-2 bg-slate-50 rounded-lg border">
+                        <img src="{{ asset('storage/' . $settings->donation_qr_image) }}" alt="Current QR" class="h-12 w-12 object-contain rounded bg-white p-1 border">
+                        <span class="text-[11px] text-green-700 font-semibold">Current QR Code</span>
+                    </div>
+                @endif
                 <input type="file" name="donation_qr_image" accept="image/*" class="w-full text-xs border rounded-lg p-1.5">
             </div>
             <div>

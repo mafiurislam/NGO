@@ -41,6 +41,70 @@
     </div>
 </div>
 
+<!-- Website & Gallery Images Overview -->
+<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm mb-6 space-y-6">
+    <div>
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900">Photo Gallery Images</h3>
+            <a href="{{ route('admin.gallery') }}" class="text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3 py-1.5 rounded-lg">Upload / Edit / Delete Photos &rarr;</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+            @forelse($recentGallery as $g)
+                <div class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <img src="{{ asset('storage/' . $g->file_path) }}" alt="{{ $g->title ?? 'Gallery' }}" class="w-full h-24 object-cover">
+                    <form action="{{ route('admin.gallery.delete', $g) }}" method="POST" onsubmit="return confirm('Delete this photo?')" class="absolute top-1.5 right-1.5">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="bg-red-600/90 hover:bg-red-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">Delete</button>
+                    </form>
+                </div>
+            @empty
+                <p class="col-span-full text-xs text-slate-500">No gallery photos uploaded yet.</p>
+            @endforelse
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-slate-900 text-sm">Hero Slider Banners</h3>
+                <a href="{{ route('admin.banners') }}" class="text-xs font-semibold text-blue-700 hover:underline">Manage Banners &rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                @forelse($banners as $b)
+                    @php $bSrc = str_starts_with($b->image_path, 'http') ? $b->image_path : asset('storage/' . $b->image_path); @endphp
+                    <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                        <img src="{{ $bSrc }}" alt="{{ $b->title }}" class="w-full h-20 object-cover">
+                        <p class="text-[11px] font-medium text-slate-700 p-1.5 truncate bg-white">{{ $b->title }}</p>
+                    </div>
+                @empty
+                    <p class="col-span-full text-xs text-slate-500">No banners added yet.</p>
+                @endforelse
+            </div>
+        </div>
+
+        <div>
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-slate-900 text-sm">Activity Images</h3>
+                <a href="{{ route('admin.activities') }}" class="text-xs font-semibold text-blue-700 hover:underline">Manage Activities &rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                @forelse($recentActivities as $act)
+                    <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                        @if($act->featured_image)
+                            <img src="{{ asset('storage/' . $act->featured_image) }}" alt="{{ $act->title }}" class="w-full h-20 object-cover">
+                        @else
+                            <div class="w-full h-20 bg-slate-200 flex items-center justify-center text-[10px] text-slate-500">No Image</div>
+                        @endif
+                        <p class="text-[11px] font-medium text-slate-700 p-1.5 truncate bg-white">{{ $act->title }}</p>
+                    </div>
+                @empty
+                    <p class="col-span-full text-xs text-slate-500">No activities added yet.</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <h3 class="font-bold text-slate-900 mb-3">Recent Member Registrations</h3>
