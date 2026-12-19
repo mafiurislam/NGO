@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="60%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#bgGrad)"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="url(#ringGrad)" stroke-width="6"/>
+  <path d="M60 72 C78 48, 122 48, 140 72" fill="none" stroke="#fdba74" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="52" r="9" fill="#fb923c"/>
+  <text x="100" y="120" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="42" letter-spacing="1.5" fill="#ffffff">PBAKS</text>
+  <rect x="48" y="135" width="104" height="5" rx="2.5" fill="#f97316"/>
+</svg>
