@@ -24,7 +24,7 @@
                         <span class="text-[11px] text-green-700 font-semibold">Current Logo</span>
                     </div>
                 @endif
-                <input type="file" name="logo" accept="image/*" class="w-full text-xs border rounded-lg p-1.5">
+                <input type="file" name="logo" accept="image/*" class="w-full text-xs border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:shadow file:cursor-pointer">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
@@ -72,7 +72,7 @@
                         <span class="text-[11px] text-green-700 font-semibold">Current QR Code</span>
                     </div>
                 @endif
-                <input type="file" name="donation_qr_image" accept="image/*" class="w-full text-xs border rounded-lg p-1.5">
+                <input type="file" name="donation_qr_image" accept="image/*" class="w-full text-xs border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:shadow file:cursor-pointer">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Official UPI ID</label>

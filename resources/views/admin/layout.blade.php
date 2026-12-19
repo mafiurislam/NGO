@@ -6,7 +6,7 @@
     <title>@yield('title', 'Admin Dashboard') | NGO Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-100 text-slate-800 flex min-h-screen">
+<body class="bg-lime-50/40 text-slate-800 flex min-h-screen">
 
     <!-- Left Sidebar Menu -->
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300">

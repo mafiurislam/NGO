@@ -16,13 +16,13 @@
         </div>
         <div>
             <label class="block text-xs font-semibold mb-1">Banner Image *</label>
-            <input type="file" name="image" accept="image/*" required class="w-full text-xs border rounded-lg p-1.5">
+            <input type="file" name="image" accept="image/*" required class="w-full text-xs border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:shadow file:cursor-pointer">
         </div>
         <div>
             <label class="block text-xs font-semibold mb-1">Sort Order</label>
             <input type="number" name="sort_order" value="0" class="w-full border rounded-lg px-3 py-2 text-sm">
         </div>
-        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 rounded-lg text-sm">Upload Banner</button>
+        <button type="submit" class="w-full bg-gradient-to-r from-lime-500 via-green-500 to-emerald-500 hover:from-lime-600 hover:via-green-600 hover:to-emerald-600 text-white font-bold py-2.5 rounded-xl text-sm shadow">Upload Banner</button>
     </form>
 
     <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -59,7 +59,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">Replace Banner Image</label>
-                            <input type="file" name="image" accept="image/*" class="w-full text-[11px] border rounded-lg p-1 bg-slate-50">
+                            <input type="file" name="image" accept="image/*" class="w-full text-[11px] border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:cursor-pointer">
                         </div>
                         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg">Update Banner</button>
                     </form>

@@ -19,8 +19,8 @@
             </div>
         @endif
 
-        <div class="rounded-2xl border-2 border-dashed border-blue-300 bg-gradient-to-br from-blue-50 via-cyan-50 to-indigo-50 p-6 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white flex items-center justify-center shadow-lg">
+        <div class="rounded-2xl border-2 border-dashed border-lime-400 bg-gradient-to-br from-lime-50 via-emerald-50 to-green-50 p-6 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 via-red-500 to-pink-600 text-white flex items-center justify-center shadow-lg">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                 </svg>
@@ -28,7 +28,7 @@
 
             <input id="doc-files-input" type="file" name="files[]" multiple accept=".pdf,.doc,.docx,image/*" required class="sr-only">
 
-            <label for="doc-files-input" class="cursor-pointer inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 text-white font-bold py-3.5 px-5 rounded-xl text-base shadow-md hover:shadow-xl transition transform hover:-translate-y-0.5">
+            <label for="doc-files-input" class="cursor-pointer inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-rose-500 via-red-500 to-rose-600 hover:from-rose-600 hover:via-red-600 hover:to-rose-700 text-white font-extrabold py-4 px-6 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -36,10 +36,10 @@
             </label>
 
             <p id="selected-docs-label" class="text-xs font-medium text-slate-600">No document selected yet (PDF, DOC, JPG, PNG up to 10MB)</p>
-            <ul id="selected-docs-list" class="hidden text-left text-xs text-slate-700 bg-white/80 rounded-xl p-2.5 border border-blue-200 space-y-1"></ul>
+            <ul id="selected-docs-list" class="hidden text-left text-xs text-slate-700 bg-white/80 rounded-xl p-2.5 border border-lime-300 space-y-1"></ul>
         </div>
 
-        <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 via-green-600 to-teal-600 hover:from-emerald-600 hover:via-green-700 hover:to-teal-700 text-white font-extrabold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+        <button type="submit" class="w-full bg-gradient-to-r from-lime-500 via-green-500 to-emerald-500 hover:from-lime-600 hover:via-green-600 hover:to-emerald-600 text-white font-extrabold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
             Upload Document
         </button>
     </form>
@@ -76,7 +76,7 @@
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Replace File</label>
-                        <input type="file" name="file" accept=".pdf,.doc,.docx,image/*" class="w-full text-[11px] border rounded-lg p-1 bg-slate-50">
+                        <input type="file" name="file" accept=".pdf,.doc,.docx,image/*" class="w-full text-[11px] border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:cursor-pointer">
                     </div>
                     <div class="sm:col-span-2">
                         <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-1.5 rounded-lg">Update Document</button>

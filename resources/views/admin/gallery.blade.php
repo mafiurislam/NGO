@@ -19,8 +19,8 @@
             </div>
         @endif
 
-        <div class="rounded-2xl border-2 border-dashed border-indigo-300 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-6 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 text-white flex items-center justify-center shadow-lg">
+        <div class="rounded-2xl border-2 border-dashed border-lime-400 bg-gradient-to-br from-lime-50 via-emerald-50 to-green-50 p-6 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 via-red-500 to-pink-600 text-white flex items-center justify-center shadow-lg">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
@@ -28,7 +28,7 @@
 
             <input id="gallery-files-input" type="file" name="files[]" multiple accept="image/*" required class="sr-only">
 
-            <label for="gallery-files-input" class="cursor-pointer inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white font-bold py-3.5 px-5 rounded-xl text-base shadow-md hover:shadow-xl transition transform hover:-translate-y-0.5">
+            <label for="gallery-files-input" class="cursor-pointer inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-rose-500 via-red-500 to-rose-600 hover:from-rose-600 hover:via-red-600 hover:to-rose-700 text-white font-extrabold py-4 px-6 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -39,7 +39,7 @@
             <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 pt-1"></div>
         </div>
 
-        <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 via-green-600 to-teal-600 hover:from-emerald-600 hover:via-green-700 hover:to-teal-700 text-white font-extrabold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
+        <button type="submit" class="w-full bg-gradient-to-r from-lime-500 via-green-500 to-emerald-500 hover:from-lime-600 hover:via-green-600 hover:to-emerald-600 text-white font-extrabold py-4 rounded-xl text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
             Upload Photos
         </button>
     </form>
@@ -74,7 +74,7 @@
                         <form id="edit-gallery-{{ $item->id }}" action="{{ route('admin.gallery.update', $item) }}" method="POST" enctype="multipart/form-data" class="hidden pt-2 border-t border-slate-100 space-y-2">
                             @csrf
                             <label class="block text-[11px] font-semibold text-slate-600">Replace Image</label>
-                            <input type="file" name="file" accept="image/*" required class="w-full text-[11px] border rounded-lg p-1.5 bg-slate-50">
+                            <input type="file" name="file" accept="image/*" required class="w-full text-[11px] border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:cursor-pointer">
                             <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-1.5 rounded-lg transition">
                                 Update Photo
                             </button>

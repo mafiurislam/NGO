@@ -26,7 +26,7 @@
                         <p class="text-[11px] text-green-700 font-semibold mt-1">Current QR Code</p>
                     </div>
                 @endif
-                <input type="file" name="donation_qr_image" accept="image/*" class="w-full text-xs border rounded-lg p-2 bg-slate-50">
+                <input type="file" name="donation_qr_image" accept="image/*" class="w-full text-xs border border-lime-300 rounded-xl p-1.5 bg-lime-50/70 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:text-white file:bg-gradient-to-r file:from-rose-500 file:to-red-600 hover:file:from-rose-600 hover:file:to-red-700 file:shadow file:cursor-pointer">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">UPI ID</label>
                     <input type="text" name="payment_upi_id" value="{{ $settings->payment_upi_id }}" placeholder="example@upi" class="w-full border rounded-lg px-3 py-2 text-sm">
