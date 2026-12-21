@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\WebsiteSetting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,6 +33,16 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $this->ensureDatabaseInitialized();
+
+        View::composer('partials.favicon', function ($view) {
+            if (!array_key_exists('settings', $view->getData()) && !array_key_exists('settings', View::getShared())) {
+                try {
+                    $view->with('settings', WebsiteSetting::first());
+                } catch (\Throwable) {
+                    $view->with('settings', null);
+                }
+            }
+        });
     }
 
     /**

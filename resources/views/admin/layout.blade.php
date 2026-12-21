@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Dashboard') | NGO Admin</title>
+    @include('partials.favicon')
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-lime-50/40 text-slate-800 flex min-h-screen">

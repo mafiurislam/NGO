@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', $settings->org_name ?? 'Paschim Banga Anganwari Kormi O Sahayika Kalyan Samiti')</title>
+    @include('partials.favicon')
     <meta name="description" content="@yield('meta_description', $settings->footer_intro ?? 'Official website of Paschim Banga Anganwari Kormi O Sahayika Kalyan Samiti.')">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:title" content="@yield('title', $settings->org_name ?? 'NGO Website')">
