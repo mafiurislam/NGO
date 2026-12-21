@@ -106,7 +106,7 @@
                             <td class="p-3 font-mono text-xs">{{ $d->transaction_id }}</td>
                             <td class="p-3">
                                 <div class="font-semibold">{{ $d->donor_name }}</div>
-                                <div class="text-xs text-slate-500">{{ $d->mobile }} • {{ $d->email }}</div>
+                                <div class="text-xs text-slate-500">{{ $d->mobile }} @if($d->email) • <a href="mailto:{{ $d->email }}" class="text-blue-600 hover:underline">{{ $d->email }}</a>@endif</div>
                             </td>
                             <td class="p-3 text-xs">
                                 <div>{{ $d->payment_method }}</div>

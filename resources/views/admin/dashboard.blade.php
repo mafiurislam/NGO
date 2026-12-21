@@ -2,6 +2,24 @@
 @section('title', 'Dashboard Overview')
 
 @section('content')
+<!-- Quick Organization Registration Number Control -->
+<div class="bg-white rounded-xl border border-green-200 p-5 shadow-sm mb-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <span class="inline-block bg-green-100 text-green-800 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Dynamic Setting</span>
+            <h2 class="font-bold text-slate-900 text-base mt-1">Organization Registration No.</h2>
+            <p class="text-xs text-slate-500">Changes reflect immediately across Home page, About Us, Footer, and Donation Receipts.</p>
+        </div>
+        <form action="{{ route('admin.settings.registration-number') }}" method="POST" class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+            @csrf
+            <input type="text" name="registration_number" value="{{ old('registration_number', $settings->registration_number ?? 'S/2L1/48043') }}" required placeholder="e.g. S/2L1/48043" class="border border-slate-300 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-green-500 outline-none min-w-[200px] flex-1 md:flex-initial">
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition shrink-0">
+                Update Reg. No.
+            </button>
+        </form>
+    </div>
+</div>
+
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
         <p class="text-xs text-slate-500">Total Members</p>
@@ -107,15 +125,30 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="font-bold text-slate-900 mb-3">Recent Member Registrations</h3>
-        <div class="space-y-2 text-sm">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900">Recent Member Registrations</h3>
+            <a href="{{ route('admin.members') }}" class="text-xs font-semibold text-blue-700 hover:underline">View All Members &rarr;</a>
+        </div>
+        <div class="space-y-2.5 text-sm">
             @forelse($recentMembers as $m)
-                <div class="flex justify-between items-center border-b pb-2">
-                    <div>
-                        <p class="font-semibold">{{ $m->full_name }} ({{ $m->worker_category }})</p>
-                        <p class="text-xs text-slate-500">{{ $m->member_uid }} • {{ $m->district }}</p>
+                <div class="flex justify-between items-center border-b pb-2.5 gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        @if($m->photo_path)
+                            <img src="{{ asset('storage/' . $m->photo_path) }}" alt="{{ $m->full_name }}" class="h-10 w-10 rounded-full object-cover border border-slate-200 shrink-0">
+                        @else
+                            <div class="h-10 w-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs shrink-0">
+                                {{ strtoupper(substr($m->full_name, 0, 2)) }}
+                            </div>
+                        @endif
+                        <div class="min-w-0">
+                            <p class="font-semibold truncate">{{ $m->full_name }} ({{ $m->worker_category }})</p>
+                            <p class="text-xs text-slate-500 truncate">{{ $m->member_uid }} • {{ $m->district }} • {{ $m->phone }}</p>
+                        </div>
                     </div>
-                    <span class="text-xs px-2 py-0.5 rounded bg-slate-100 uppercase">{{ $m->status }}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs px-2 py-0.5 rounded uppercase font-semibold {{ $m->status === 'approved' ? 'bg-green-100 text-green-800' : ($m->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">{{ $m->status }}</span>
+                        <a href="{{ route('admin.members.show', $m) }}" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded font-semibold">View</a>
+                    </div>
                 </div>
             @empty
                 <p class="text-slate-500 text-xs">No registrations yet.</p>

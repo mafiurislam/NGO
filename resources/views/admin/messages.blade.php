@@ -9,7 +9,7 @@
             <div class="flex justify-between items-start gap-4">
                 <div>
                     <h3 class="font-bold text-sm">{{ $msg->subject }}</h3>
-                    <p class="text-xs text-slate-500">From: {{ $msg->name }} • {{ $msg->mobile }} • {{ $msg->email }}</p>
+                    <p class="text-xs text-slate-500">From: {{ $msg->name }} • <a href="tel:{{ $msg->mobile }}" class="text-blue-600 hover:underline">{{ $msg->mobile }}</a> • <a href="mailto:{{ $msg->email }}" class="text-blue-600 hover:underline">{{ $msg->email }}</a></p>
                     <p class="text-sm text-slate-700 mt-2">{{ $msg->message }}</p>
                 </div>
                 <div class="flex gap-2 shrink-0">

@@ -54,6 +54,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/settings', [AdminDashboardController::class, 'settings'])->name('settings');
         Route::post('/settings', [AdminDashboardController::class, 'updateSettings'])->name('settings.update');
+        Route::post('/settings/registration-number', [AdminDashboardController::class, 'updateRegistrationNumber'])->name('settings.registration-number');
         Route::delete('/settings/image/{type}', [AdminDashboardController::class, 'deleteSettingImage'])->name('settings.delete-image');
 
         Route::get('/banners', [AdminDashboardController::class, 'banners'])->name('banners');
@@ -84,9 +85,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/documents/{document}', [AdminDashboardController::class, 'deleteDocument'])->name('documents.delete');
 
         Route::get('/members', [AdminDashboardController::class, 'members'])->name('members');
+        Route::get('/members/export', [AdminDashboardController::class, 'exportMembers'])->name('members.export');
+        Route::get('/members/{member}', [AdminDashboardController::class, 'showMember'])->name('members.show');
         Route::post('/members/{member}/status', [AdminDashboardController::class, 'updateMemberStatus'])->name('members.status');
         Route::delete('/members/{member}', [AdminDashboardController::class, 'deleteMember'])->name('members.delete');
-        Route::get('/members/export', [AdminDashboardController::class, 'exportMembers'])->name('members.export');
 
         Route::get('/donations', [AdminDashboardController::class, 'donations'])->name('donations');
         Route::post('/donations/payment-setup', [AdminDashboardController::class, 'updateDonationPaymentSetup'])->name('donations.setup');

@@ -39,8 +39,9 @@ class AdminDashboardController extends Controller
         $recentGallery = Gallery::whereNotNull('file_path')->latest()->take(12)->get();
         $recentActivities = Activity::latest()->take(6)->get();
         $banners = Banner::orderBy('sort_order')->get();
+        $settings = WebsiteSetting::firstOrCreate([]);
 
-        return view('admin.dashboard', compact('stats', 'recentMembers', 'recentMessages', 'recentGallery', 'recentActivities', 'banners'));
+        return view('admin.dashboard', compact('stats', 'recentMembers', 'recentMessages', 'recentGallery', 'recentActivities', 'banners', 'settings'));
     }
 
     // A. Website Settings
@@ -49,6 +50,20 @@ class AdminDashboardController extends Controller
         $settings = WebsiteSetting::firstOrCreate([]);
         $socialLinks = SocialLink::all();
         return view('admin.settings', compact('settings', 'socialLinks'));
+    }
+
+    public function updateRegistrationNumber(Request $request)
+    {
+        $validated = $request->validate([
+            'registration_number' => 'required|string|max:100',
+        ]);
+
+        $settings = WebsiteSetting::firstOrCreate([]);
+        $settings->update([
+            'registration_number' => trim($validated['registration_number']),
+        ]);
+
+        return back()->with('success', 'Registration number updated to ' . $settings->registration_number . '.');
     }
 
     public function updateSettings(Request $request)
@@ -475,15 +490,35 @@ class AdminDashboardController extends Controller
         return view('admin.members', compact('members'));
     }
 
+    public function showMember(Member $member)
+    {
+        return view('admin.member-show', compact('member'));
+    }
+
     public function updateMemberStatus(Request $request, Member $member)
     {
-        $request->validate(['status' => 'required|in:pending,approved,rejected']);
-        $member->update(['status' => $request->status]);
+        $request->validate([
+            'status' => 'required|in:pending,approved,rejected',
+            'admin_notes' => 'nullable|string|max:2000',
+        ]);
+
+        $data = ['status' => $request->status];
+        if ($request->has('admin_notes')) {
+            $data['admin_notes'] = $request->admin_notes;
+        }
+
+        $member->update($data);
         return back()->with('success', "Member {$member->member_uid} marked as {$request->status}.");
     }
 
     public function deleteMember(Member $member)
     {
+        if ($member->photo_path) {
+            Storage::disk('public')->delete($member->photo_path);
+        }
+        if ($member->aadhaar_path) {
+            Storage::disk('public')->delete($member->aadhaar_path);
+        }
         $member->delete();
         return back()->with('success', 'Member deleted.');
     }
@@ -498,9 +533,14 @@ class AdminDashboardController extends Controller
 
         $callback = function () use ($members) {
             $file = fopen('php://output', 'w');
-            fputcsv($file, ['Member ID', 'Full Name', 'Category', 'Phone', 'Email', 'District', 'State', 'Project', 'Status', 'Registered At']);
+            fputcsv($file, ['Member ID', 'Full Name', 'Category', 'DOB', 'Phone', 'Email', 'Address', 'District', 'State', 'Project', 'Caste', 'Qualification', 'Education', 'Photo Path', 'Aadhaar Path', 'Status', 'Registered At']);
             foreach ($members as $m) {
-                fputcsv($file, [$m->member_uid, $m->full_name, $m->worker_category, $m->phone, $m->email, $m->district, $m->state, $m->project_name, $m->status, $m->registered_at]);
+                fputcsv($file, [
+                    $m->member_uid, $m->full_name, $m->worker_category, optional($m->dob)->format('Y-m-d'),
+                    $m->phone, $m->email, $m->address, $m->district, $m->state, $m->project_name,
+                    $m->caste, $m->educational_qualification, $m->education, $m->photo_path, $m->aadhaar_path,
+                    $m->status, $m->registered_at
+                ]);
             }
             fclose($file);
         };

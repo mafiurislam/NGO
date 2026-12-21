@@ -14,11 +14,15 @@
 <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
     <div class="lg:col-span-5 space-y-5">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3 text-sm">
+            @php
+                $contactPhone = trim($settings->phone ?? '') ?: '8296067322';
+                $contactEmail = trim($settings->email ?? '') ?: 'contact@pbakosks.org';
+            @endphp
             <h2 class="text-xl font-bold text-slate-900">Office Details</h2>
             <p><strong>Organization:</strong> {{ $settings->org_name ?? '' }}</p>
             <p><strong>Address:</strong> {{ $settings->address ?? '' }}</p>
-            <p><strong>Phone:</strong> <a href="tel:{{ $settings->phone ?? '' }}" class="text-blue-700 hover:underline">{{ $settings->phone ?? '' }}</a></p>
-            <p><strong>Email:</strong> <a href="mailto:{{ $settings->email ?? '' }}" class="text-blue-700 hover:underline">{{ $settings->email ?? '' }}</a></p>
+            <p><strong>Phone:</strong> <a href="tel:{{ $contactPhone }}" class="text-blue-700 hover:underline">{{ $contactPhone }}</a></p>
+            <p><strong>Email:</strong> <a href="mailto:{{ $contactEmail }}" class="text-blue-700 hover:underline">{{ $contactEmail }}</a></p>
             @if(!empty($cs['office_hours']))
                 <p><strong>Office Hours:</strong> {{ $cs['office_hours'] }}</p>
             @endif

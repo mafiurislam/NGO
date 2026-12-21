@@ -98,7 +98,7 @@
                     @endif
                 </div>
                 <p class="text-sm text-slate-400 leading-relaxed">{{ $settings->footer_intro ?? '' }}</p>
-                <p class="text-xs text-green-400 mt-3">Reg. No: {{ $settings->registration_number ?? '3/22/18043' }}</p>
+                <p class="text-xs text-green-400 mt-3">Reg. No: {{ trim($settings->registration_number ?? '') ?: 'S/2L1/48043' }}</p>
             </div>
 
             <div>
@@ -124,10 +124,14 @@
 
             <div>
                 <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contact Information</h4>
+                @php
+                    $footerPhone = trim($settings->phone ?? '') ?: '8296067322';
+                    $footerEmail = trim($settings->email ?? '') ?: 'contact@pbakosks.org';
+                @endphp
                 <ul class="space-y-2 text-sm text-slate-400">
                     <li>📍 {{ $settings->address ?? 'Angargaria, Patel Nagar, Md. Bazar, Birbhum, West Bengal, India.' }}</li>
-                    <li>📞 <a href="tel:{{ $settings->phone ?? '8296067322' }}" class="hover:text-white">{{ $settings->phone ?? '8296067322' }}</a></li>
-                    <li>✉️ <a href="mailto:{{ $settings->email ?? 'contact@pbakosks.org' }}" class="hover:text-white">{{ $settings->email ?? 'contact@pbakosks.org' }}</a></li>
+                    <li>📞 <a href="tel:{{ $footerPhone }}" class="hover:text-white">{{ $footerPhone }}</a></li>
+                    <li>✉️ <a href="mailto:{{ $footerEmail }}" class="hover:text-white underline-offset-2 hover:underline">{{ $footerEmail }}</a></li>
                     <li>💬 <a href="https://wa.me/{{ preg_replace('/\D/', '', $settings->whatsapp_number ?? '918296067322') }}" target="_blank" class="text-green-400 hover:underline">WhatsApp Chat</a></li>
                 </ul>
                 <div class="flex gap-3 mt-4">

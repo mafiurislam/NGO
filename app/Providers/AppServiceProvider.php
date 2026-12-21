@@ -6,6 +6,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,16 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useTailwind();
 
+        // Respect HTTPS behind Hostinger/reverse proxies so asset() and route() match request scheme
+        if (!$this->app->runningInConsole()) {
+            $httpsOn = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+                || ((string) ($_SERVER['SERVER_PORT'] ?? '') === '443');
+            if ($httpsOn) {
+                URL::forceScheme('https');
+            }
+        }
+
         $this->ensureDatabaseInitialized();
     }
 
@@ -31,18 +42,31 @@ class AppServiceProvider extends ServiceProvider
             return;
         }
 
-        $marker = storage_path('app/.db_initialized');
-        if (is_file($marker)) {
-            return;
-        }
-
         $dbFile = config('database.connections.sqlite.database');
         if ($dbFile && !is_file($dbFile)) {
             @mkdir(dirname($dbFile), 0775, true);
             @touch($dbFile);
         }
 
-        if (!Schema::hasTable('admins')) {
+        $marker = storage_path('app/.db_initialized');
+        if (
+            is_file($marker)
+            && Schema::hasTable('admins')
+            && Schema::hasTable('website_settings')
+            && Schema::hasTable('members')
+            && Schema::hasColumn('members', 'photo_path')
+            && Schema::hasColumn('members', 'aadhaar_path')
+        ) {
+            return;
+        }
+
+        if (
+            !Schema::hasTable('admins')
+            || !Schema::hasTable('website_settings')
+            || !Schema::hasTable('members')
+            || !Schema::hasColumn('members', 'photo_path')
+            || !Schema::hasColumn('members', 'aadhaar_path')
+        ) {
             Artisan::call('migrate', ['--force' => true]);
         }
 

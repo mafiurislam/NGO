@@ -17,8 +17,13 @@ class PublicController extends Controller
 {
     public function __construct()
     {
-        $settings = WebsiteSetting::first();
-        $socialLinks = SocialLink::where('is_active', true)->get();
+        try {
+            $settings = WebsiteSetting::first();
+            $socialLinks = SocialLink::where('is_active', true)->get();
+        } catch (\Throwable) {
+            $settings = null;
+            $socialLinks = collect();
+        }
         View::share('settings', $settings);
         View::share('socialLinks', $socialLinks);
     }

@@ -13,8 +13,13 @@ class ContactController extends Controller
 {
     public function __construct()
     {
-        View::share('settings', WebsiteSetting::first());
-        View::share('socialLinks', SocialLink::where('is_active', true)->get());
+        try {
+            View::share('settings', WebsiteSetting::first());
+            View::share('socialLinks', SocialLink::where('is_active', true)->get());
+        } catch (\Throwable) {
+            View::share('settings', null);
+            View::share('socialLinks', collect());
+        }
     }
 
     public function index()

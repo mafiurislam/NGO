@@ -136,7 +136,7 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
                                     <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Registration No.</span>
-                                    <strong class="text-green-300 text-sm block mt-0.5">{{ $settings->registration_number ?? '3/22/18043' }}</strong>
+                                    <strong class="text-green-300 text-sm block mt-0.5">{{ trim($settings->registration_number ?? '') ?: 'S/2L1/48043' }}</strong>
                                 </div>
                                 <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
                                     <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Helpline</span>
@@ -275,9 +275,13 @@
             <span class="text-xs font-bold uppercase tracking-wider text-green-700">Connect With Us</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Get in Touch With Us</h2>
             <p class="text-sm text-slate-600">{{ $settings->address ?? '' }}</p>
+            @php
+                $homePhone = trim($settings->phone ?? '') ?: '8296067322';
+                $homeEmail = trim($settings->email ?? '') ?: 'contact@pbakosks.org';
+            @endphp
             <div class="flex flex-wrap gap-5 pt-2 text-sm font-medium text-slate-800">
-                <span>📞 {{ $settings->phone ?? '8296067322' }}</span>
-                <span>✉️ {{ $settings->email ?? 'contact@pbakosks.org' }}</span>
+                <a href="tel:{{ $homePhone }}" class="inline-flex items-center gap-1.5 hover:text-green-700 hover:underline transition">📞 {{ $homePhone }}</a>
+                <a href="mailto:{{ $homeEmail }}" class="inline-flex items-center gap-1.5 text-blue-700 hover:text-blue-900 hover:underline transition">✉️ {{ $homeEmail }}</a>
             </div>
         </div>
         <div class="flex flex-wrap gap-3">

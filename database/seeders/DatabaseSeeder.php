@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         // Website Settings
         $setting = WebsiteSetting::firstOrCreate([], [
             'org_name' => 'Paschim Banga Anganwari Kormi O Sahayika Kalyan Samiti',
-            'registration_number' => '3/22/18043',
+            'registration_number' => 'S/2L1/48043',
             'address' => 'Angargaria, Patel Nagar, Md. Bazar, Birbhum, West Bengal, India.',
             'phone' => '8296067322',
             'whatsapp_number' => '918296067322',

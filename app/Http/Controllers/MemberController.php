@@ -13,8 +13,13 @@ class MemberController extends Controller
 {
     public function __construct()
     {
-        View::share('settings', WebsiteSetting::first());
-        View::share('socialLinks', SocialLink::where('is_active', true)->get());
+        try {
+            View::share('settings', WebsiteSetting::first());
+            View::share('socialLinks', SocialLink::where('is_active', true)->get());
+        } catch (\Throwable) {
+            View::share('settings', null);
+            View::share('socialLinks', collect());
+        }
     }
 
     public function create()
@@ -37,9 +42,22 @@ class MemberController extends Controller
             'worker_category' => 'required|in:AWW,AWH',
             'state' => 'required|string|max:100',
             'email' => 'required|email|max:255',
+            'member_photo' => 'required|file|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'aadhaar_card' => 'required|file|mimes:jpeg,png,jpg,webp,pdf|max:5120',
         ], [
             'phone.regex' => 'Please enter a valid 10-digit Indian mobile number.',
+            'member_photo.required' => 'Member photo upload is mandatory.',
+            'member_photo.image' => 'Member photo must be a valid image (JPG, PNG, or WEBP).',
+            'member_photo.max' => 'Member photo must not exceed 5 MB.',
+            'aadhaar_card.required' => 'Aadhaar card upload is mandatory.',
+            'aadhaar_card.mimes' => 'Aadhaar card must be a JPG, PNG, WEBP image or PDF file.',
+            'aadhaar_card.max' => 'Aadhaar card file must not exceed 5 MB.',
         ]);
+
+        $photoPath = $request->file('member_photo')->store('members/photos', 'public');
+        $aadhaarPath = $request->file('aadhaar_card')->store('members/aadhaar', 'public');
+
+        unset($validated['member_photo'], $validated['aadhaar_card']);
 
         $uid = 'PBAK-' . date('Y') . '-' . strtoupper(Str::random(6));
         while (Member::where('member_uid', $uid)->exists()) {
@@ -48,6 +66,8 @@ class MemberController extends Controller
 
         $member = Member::create(array_merge($validated, [
             'member_uid' => $uid,
+            'photo_path' => $photoPath,
+            'aadhaar_path' => $aadhaarPath,
             'status' => 'pending',
             'registered_at' => now(),
         ]));

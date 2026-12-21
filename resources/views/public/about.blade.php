@@ -42,11 +42,15 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+            @php
+                $aboutPhone = trim($settings->phone ?? '') ?: '8296067322';
+                $aboutEmail = trim($settings->email ?? '') ?: 'contact@pbakosks.org';
+            @endphp
             <h3 class="text-lg font-bold text-slate-900 mb-2">Registration & Office Details</h3>
-            <p class="text-sm text-slate-700"><strong>Registration Number:</strong> {{ $settings->registration_number ?? '3/22/18043' }}</p>
+            <p class="text-sm text-slate-700"><strong>Registration Number:</strong> {{ trim($settings->registration_number ?? '') ?: 'S/2L1/48043' }}</p>
             <p class="text-sm text-slate-700 mt-2"><strong>Office Address:</strong> {{ $settings->address ?? '' }}</p>
-            <p class="text-sm text-slate-700 mt-2"><strong>Phone:</strong> {{ $settings->phone ?? '' }}</p>
-            <p class="text-sm text-slate-700 mt-2"><strong>Email:</strong> {{ $settings->email ?? '' }}</p>
+            <p class="text-sm text-slate-700 mt-2"><strong>Phone:</strong> <a href="tel:{{ $aboutPhone }}" class="text-blue-700 hover:underline">{{ $aboutPhone }}</a></p>
+            <p class="text-sm text-slate-700 mt-2"><strong>Email:</strong> <a href="mailto:{{ $aboutEmail }}" class="text-blue-700 hover:underline">{{ $aboutEmail }}</a></p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-slate-900 mb-2">Working Areas</h3>
