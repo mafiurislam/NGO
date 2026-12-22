@@ -9,6 +9,20 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\StorageFileController;
 use Illuminate\Support\Facades\Route;
 
+// Language Switcher (English / Bengali)
+Route::get('/language/{locale}', function (string $locale) {
+    $locale = in_array($locale, ['en', 'bn'], true) ? $locale : 'en';
+    session(['site_locale' => $locale]);
+    $cookie = cookie('site_locale', $locale, 60 * 24 * 365);
+
+    $previous = url()->previous();
+    if (!$previous || $previous === url()->current()) {
+        return redirect()->route('home')->withCookie($cookie);
+    }
+
+    return redirect()->to($previous)->withCookie($cookie);
+})->whereIn('locale', ['en', 'bn'])->name('language.switch');
+
 // Public Website Routes
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/about-us', [PublicController::class, 'about'])->name('about');

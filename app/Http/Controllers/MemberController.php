@@ -45,13 +45,13 @@ class MemberController extends Controller
             'member_photo' => 'required|file|image|mimes:jpeg,png,jpg,webp|max:5120',
             'aadhaar_card' => 'required|file|mimes:jpeg,png,jpg,webp,pdf|max:5120',
         ], [
-            'phone.regex' => 'Please enter a valid 10-digit Indian mobile number.',
-            'member_photo.required' => 'Member photo upload is mandatory.',
-            'member_photo.image' => 'Member photo must be a valid image (JPG, PNG, or WEBP).',
-            'member_photo.max' => 'Member photo must not exceed 5 MB.',
-            'aadhaar_card.required' => 'Aadhaar card upload is mandatory.',
-            'aadhaar_card.mimes' => 'Aadhaar card must be a JPG, PNG, WEBP image or PDF file.',
-            'aadhaar_card.max' => 'Aadhaar card file must not exceed 5 MB.',
+            'phone.regex' => __('Please enter a valid 10-digit Indian mobile number.'),
+            'member_photo.required' => __('Member photo upload is mandatory.'),
+            'member_photo.image' => __('Member photo must be a valid image (JPG, PNG, or WEBP).'),
+            'member_photo.max' => __('Member photo must not exceed 5 MB.'),
+            'aadhaar_card.required' => __('Aadhaar card upload is mandatory.'),
+            'aadhaar_card.mimes' => __('Aadhaar card must be a JPG, PNG, WEBP image or PDF file.'),
+            'aadhaar_card.max' => __('Aadhaar card file must not exceed 5 MB.'),
         ]);
 
         $photoPath = $request->file('member_photo')->store('members/photos', 'public');

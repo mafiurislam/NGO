@@ -40,7 +40,7 @@ class DonationController extends Controller
             'payment_method' => 'nullable|string|max:100',
             'purpose' => 'nullable|string|max:255',
         ], [
-            'mobile.regex' => 'Please enter a valid 10-digit Indian mobile number.',
+            'mobile.regex' => __('Please enter a valid 10-digit Indian mobile number.'),
         ]);
 
         $validated['payment_method'] = $validated['payment_method'] ?? 'QR Code / Bank Transfer';
@@ -95,13 +95,13 @@ class DonationController extends Controller
         $secret = config('services.razorpay.key_secret') ?: env('RAZORPAY_KEY_SECRET');
 
         if (!$secret) {
-            return back()->with('error', 'Payment gateway secret key is not configured.');
+            return back()->with('error', __('Payment gateway secret key is not configured.'));
         }
 
         $generatedSignature = hash_hmac('sha256', $request->razorpay_order_id . '|' . $request->razorpay_payment_id, $secret);
         if (!hash_equals($generatedSignature, $request->razorpay_signature)) {
             $donation->update(['status' => 'failed']);
-            return back()->with('error', 'Payment signature verification failed.');
+            return back()->with('error', __('Payment signature verification failed.'));
         }
 
         $donation->update([
@@ -111,7 +111,7 @@ class DonationController extends Controller
             'paid_at' => now(),
         ]);
 
-        return redirect()->route('donation.status', $donation->transaction_id)->with('success', 'Thank you! Your donation has been verified.');
+        return redirect()->route('donation.status', $donation->transaction_id)->with('success', __('Thank you! Your donation has been verified.'));
     }
 
     public function submitReference(Request $request, $txnId)
@@ -120,7 +120,7 @@ class DonationController extends Controller
             'payment_screenshot' => 'required_without:payment_reference|nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'payment_reference' => 'nullable|string|max:100',
         ], [
-            'payment_screenshot.required_without' => 'Please upload your payment screenshot or enter a transaction reference number.',
+            'payment_screenshot.required_without' => __('Please upload your payment screenshot or enter a transaction reference number.'),
         ]);
 
         $donation = Donation::where('transaction_id', $txnId)->where('status', 'pending')->firstOrFail();
@@ -136,7 +136,7 @@ class DonationController extends Controller
 
         $donation->update($updateData);
 
-        return back()->with('success', 'Thank you! Your donation screenshot has been submitted successfully. Our team will verify it and issue your official receipt.');
+        return back()->with('success', __('Thank you! Your donation screenshot has been submitted successfully. Our team will verify it and issue your official receipt.'));
     }
 
     public function lookup(Request $request)
@@ -144,7 +144,7 @@ class DonationController extends Controller
         $request->validate(['transaction_id' => 'required|string|max:50']);
         $donation = Donation::where('transaction_id', trim($request->transaction_id))->first();
         if (!$donation) {
-            return back()->with('error', 'No donation record found for Transaction ID: ' . $request->transaction_id);
+            return back()->with('error', __('No donation record found for Transaction ID: :id', ['id' => $request->transaction_id]));
         }
         return redirect()->route('donation.status', $donation->transaction_id);
     }

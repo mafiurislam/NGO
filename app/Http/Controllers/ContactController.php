@@ -37,11 +37,11 @@ class ContactController extends Controller
             'subject' => 'required|string|max:255',
             'message' => 'required|string|max:3000',
         ], [
-            'mobile.regex' => 'Please enter a valid 10-digit mobile number.',
+            'mobile.regex' => __('Please enter a valid 10-digit mobile number.'),
         ]);
 
         ContactMessage::create($validated);
 
-        return back()->with('success', 'Thank you for contacting us! Your message has been received and saved.');
+        return back()->with('success', __('Thank you for contacting us! Your message has been received and saved.'));
     }
 }
